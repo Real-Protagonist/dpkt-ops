@@ -1,60 +1,62 @@
-import { StyleSheet, Text, type TextProps } from 'react-native';
+import { Text, type TextProps, StyleSheet } from "react-native";
+import { Colors } from "../constants/colors";
+import { FontSize, FontWeight } from "../constants/theme";
 
-import { useThemeColor } from '@/hooks/use-theme-color';
+interface ThemedTextProps extends TextProps {
+  variant?: "display" | "title" | "subtitle" | "body" | "caption" | "muted" | "inverse" | "label";
+  color?: string;
+}
 
-export type ThemedTextProps = TextProps & {
-  lightColor?: string;
-  darkColor?: string;
-  type?: 'default' | 'title' | 'defaultSemiBold' | 'subtitle' | 'link';
-};
-
-export function ThemedText({
-  style,
-  lightColor,
-  darkColor,
-  type = 'default',
-  ...rest
-}: ThemedTextProps) {
-  const color = useThemeColor({ light: lightColor, dark: darkColor }, 'text');
-
+export function ThemedText({ style, variant = "body", color, ...rest }: ThemedTextProps) {
   return (
     <Text
-      style={[
-        { color },
-        type === 'default' ? styles.default : undefined,
-        type === 'title' ? styles.title : undefined,
-        type === 'defaultSemiBold' ? styles.defaultSemiBold : undefined,
-        type === 'subtitle' ? styles.subtitle : undefined,
-        type === 'link' ? styles.link : undefined,
-        style,
-      ]}
+      style={[styles[variant], color ? { color } : undefined, style]}
       {...rest}
     />
   );
 }
 
 const styles = StyleSheet.create({
-  default: {
-    fontSize: 16,
-    lineHeight: 24,
-  },
-  defaultSemiBold: {
-    fontSize: 16,
-    lineHeight: 24,
-    fontWeight: '600',
+  display: {
+    fontSize: FontSize.display,
+    fontWeight: FontWeight.extrabold,
+    color: Colors.textPrimary,
+    letterSpacing: -0.5,
   },
   title: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    lineHeight: 32,
+    fontSize: FontSize.xxl,
+    fontWeight: FontWeight.bold,
+    color: Colors.textPrimary,
+    letterSpacing: -0.3,
   },
   subtitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
+    fontSize: FontSize.lg,
+    fontWeight: FontWeight.semibold,
+    color: Colors.textPrimary,
   },
-  link: {
-    lineHeight: 30,
-    fontSize: 16,
-    color: '#0a7ea4',
+  label: {
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.semibold,
+    color: Colors.textPrimary,
+  },
+  body: {
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.regular,
+    color: Colors.textPrimary,
+  },
+  caption: {
+    fontSize: FontSize.sm,
+    fontWeight: FontWeight.regular,
+    color: Colors.textSecondary,
+  },
+  muted: {
+    fontSize: FontSize.xs,
+    fontWeight: FontWeight.regular,
+    color: Colors.textMuted,
+  },
+  inverse: {
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.regular,
+    color: Colors.textInverse,
   },
 });

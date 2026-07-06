@@ -1,24 +1,49 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { Colors } from "../constants/colors";
+import { AuthProvider } from "../contexts/auth-context";
+import { ClientesProvider } from "../contexts/clientes-context";
+import { LanguageProvider } from "../contexts/language-context";
+import { NotificacoesProvider } from "../contexts/notifications-context";
+import { ProcessosProvider } from "../contexts/processos-context";
+import { usePushNotifications } from "../hooks/use-push-notifications";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+// Componente interno: já está dentro de todos os providers e pode usar hooks de contexto
+function AppShell() {
+  usePushNotifications(); // regista o token Expo Push após login
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+    <>
+      <StatusBar style="light" backgroundColor={Colors.primary} />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: Colors.background },
+          animation: "fade",
+        }}
+      >
+        <Stack.Screen name="login"          options={{ headerShown: false, animation: "fade" }} />
+        <Stack.Screen name="index"          options={{ headerShown: false, contentStyle: { backgroundColor: "#003087" } }} />
+        <Stack.Screen name="(tabs)"         options={{ headerShown: false }} />
+        <Stack.Screen name="processos-ativos" options={{ headerShown: false, animation: "slide_from_right" }} />
+        <Stack.Screen name="admin"          options={{ headerShown: false, animation: "slide_from_right" }} />
       </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    </>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <LanguageProvider>
+      <AuthProvider>
+        <ClientesProvider>
+          <ProcessosProvider>
+            <NotificacoesProvider>
+              <AppShell />
+            </NotificacoesProvider>
+          </ProcessosProvider>
+        </ClientesProvider>
+      </AuthProvider>
+    </LanguageProvider>
   );
 }

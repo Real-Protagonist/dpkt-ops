@@ -1,0 +1,38 @@
+Options -Indexes
+Options +FollowSymLinks
+
+# ── Permitir acesso a todos ───────────────────
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Allow from all
+</IfModule>
+
+# ── CORS via mod_headers (se disponível) ─────
+<IfModule mod_headers.c>
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+    Header always set Access-Control-Max-Age "86400"
+</IfModule>
+
+# ── Activar mod_rewrite ───────────────────────
+RewriteEngine On
+RewriteBase /dpkt-ops/api/
+
+# ── Preflight CORS (OPTIONS) ──────────────────
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule .* - [R=204,L]
+
+# ── Roteamento: /api/{recurso}[/{id}[/{extra}]]
+# Mapeia para o ficheiro PHP correspondente
+# Exemplo: GET /api/processos/p001  → processos.php
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-z_]+)(/.*)?$ $1.php [L,QSA]
+
+# ── Desactivar assinatura do servidor ─────────
+ServerSignature Off

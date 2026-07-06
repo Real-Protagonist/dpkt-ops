@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0A1628;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0D2145;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#132040;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1A2E55;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#F4A800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF6B2B;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="500" fill="url(#bgGrad)"/>
+
+  <!-- Decorative grid lines -->
+  <g opacity="0.04" stroke="#FFFFFF" stroke-width="1">
+    <line x1="0" y1="100" x2="1024" y2="100"/>
+    <line x1="0" y1="200" x2="1024" y2="200"/>
+    <line x1="0" y1="300" x2="1024" y2="300"/>
+    <line x1="0" y1="400" x2="1024" y2="400"/>
+    <line x1="128" y1="0" x2="128" y2="500"/>
+    <line x1="256" y1="0" x2="256" y2="500"/>
+    <line x1="384" y1="0" x2="384" y2="500"/>
+    <line x1="512" y1="0" x2="512" y2="500"/>
+    <line x1="640" y1="0" x2="640" y2="500"/>
+    <line x1="768" y1="0" x2="768" y2="500"/>
+    <line x1="896" y1="0" x2="896" y2="500"/>
+  </g>
+
+  <!-- Decorative circles -->
+  <circle cx="900" cy="80" r="120" fill="none" stroke="#F4A800" stroke-width="1" opacity="0.08"/>
+  <circle cx="900" cy="80" r="80" fill="none" stroke="#F4A800" stroke-width="1" opacity="0.08"/>
+  <circle cx="120" cy="430" r="100" fill="none" stroke="#4A90D9" stroke-width="1" opacity="0.08"/>
+
+  <!-- Accent bar top -->
+  <rect x="0" y="0" width="1024" height="4" fill="url(#accentGrad)"/>
+
+  <!-- Logo / Brand area -->
+  <!-- Container box icon -->
+  <g transform="translate(60, 40)">
+    <rect x="0" y="8" width="38" height="28" rx="3" fill="none" stroke="#F4A800" stroke-width="2.5"/>
+    <rect x="4" y="4" width="30" height="8" rx="2" fill="#F4A800"/>
+    <line x1="19" y1="12" x2="19" y2="36" stroke="#F4A800" stroke-width="1.5" opacity="0.6"/>
+    <line x1="0" y1="24" x2="38" y2="24" stroke="#F4A800" stroke-width="1.5" opacity="0.6"/>
+  </g>
+
+  <!-- Brand Name -->
+  <text x="112" y="62" font-family="Arial, sans-serif" font-size="36" font-weight="900" fill="#FFFFFF" letter-spacing="2">DPKT<tspan fill="#F4A800">-OPS</tspan></text>
+  <text x="112" y="82" font-family="Arial, sans-serif" font-size="13" fill="#8BA3CC" letter-spacing="3">GESTÃO DE OPERAÇÕES LOGÍSTICAS</text>
+
+  <!-- Accent line under brand -->
+  <rect x="60" y="98" width="280" height="2" rx="1" fill="url(#accentGrad)" opacity="0.7"/>
+
+  <!-- Markets tag -->
+  <rect x="60" y="110" width="270" height="22" rx="11" fill="#132040" stroke="#1E3A6E" stroke-width="1"/>
+  <text x="195" y="125" font-family="Arial, sans-serif" font-size="11" fill="#8BA3CC" text-anchor="middle" letter-spacing="1">Angola · Moçambique · Congo RDC · Portugal</text>
+
+  <!-- ─── FEATURE CARDS ─────────────────────────────────── -->
+  <!-- Card 1: Processos -->
+  <g transform="translate(60, 165)" filter="url(#shadow)">
+    <rect width="148" height="155" rx="12" fill="url(#cardGrad)" stroke="#1E3A6E" stroke-width="1"/>
+    <!-- Icon bg -->
+    <circle cx="74" cy="46" r="28" fill="#0A1628" opacity="0.8"/>
+    <!-- Ship icon -->
+    <g transform="translate(56,28)">
+      <rect x="0" y="14" width="36" height="14" rx="2" fill="#F4A800"/>
+      <polygon points="4,14 18,4 32,14" fill="#F4A800" opacity="0.7"/>
+      <line x1="0" y1="28" x2="36" y2="28" stroke="#4A90D9" stroke-width="2.5"/>
+      <rect x="14" y="8" width="4" height="6" fill="#FFFFFF" opacity="0.5"/>
+    </g>
+    <text x="74" y="98" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Processos</text>
+    <text x="74" y="114" font-family="Arial, sans-serif" font-size="10" fill="#8BA3CC" text-anchor="middle">Logísticos</text>
+    <text x="74" y="132" font-family="Arial, sans-serif" font-size="9" fill="#4A90D9" text-anchor="middle">IMP · EXP · TRN · CAB</text>
+    <!-- Bottom accent -->
+    <rect x="20" y="148" width="108" height="3" rx="1.5" fill="#F4A800" opacity="0.6"/>
+  </g>
+
+  <!-- Card 2: Tracking -->
+  <g transform="translate(228, 165)" filter="url(#shadow)">
+    <rect width="148" height="155" rx="12" fill="url(#cardGrad)" stroke="#1E3A6E" stroke-width="1"/>
+    <circle cx="74" cy="46" r="28" fill="#0A1628" opacity="0.8"/>
+    <!-- Location pin icon -->
+    <g transform="translate(60,26)">
+      <circle cx="14" cy="13" r="9" fill="none" stroke="#4A90D9" stroke-width="2.5"/>
+      <circle cx="14" cy="13" r="4" fill="#4A90D9"/>
+      <line x1="14" y1="22" x2="14" y2="32" stroke="#4A90D9" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- signal waves -->
+      <path d="M3,6 Q14,-4 25,6" fill="none" stroke="#4A90D9" stroke-width="1.5" opacity="0.5"/>
+      <path d="M-1,2 Q14,-9 29,2" fill="none" stroke="#4A90D9" stroke-width="1" opacity="0.3"/>
+    </g>
+    <text x="74" y="98" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Tracking</text>
+    <text x="74" y="114" font-family="Arial, sans-serif" font-size="10" fill="#8BA3CC" text-anchor="middle">em Tempo Real</text>
+    <text x="74" y="132" font-family="Arial, sans-serif" font-size="9" fill="#4A90D9" text-anchor="middle">Histórico de eventos</text>
+    <rect x="20" y="148" width="108" height="3" rx="1.5" fill="#4A90D9" opacity="0.6"/>
+  </g>
+
+  <!-- Card 3: Aprovações -->
+  <g transform="translate(396, 165)" filter="url(#shadow)">
+    <rect width="148" height="155" rx="12" fill="url(#cardGrad)" stroke="#1E3A6E" stroke-width="1"/>
+    <circle cx="74" cy="46" r="28" fill="#0A1628" opacity="0.8"/>
+    <!-- Checkmark / approval icon -->
+    <g transform="translate(57,28)">
+      <rect x="0" y="0" width="30" height="36" rx="4" fill="none" stroke="#27AE60" stroke-width="2"/>
+      <polyline points="7,18 13,24 23,12" fill="none" stroke="#27AE60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="6" y1="8" x2="24" y2="8" stroke="#27AE60" stroke-width="1.5" opacity="0.4"/>
+    </g>
+    <text x="74" y="98" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Aprovações</text>
+    <text x="74" y="114" font-family="Arial, sans-serif" font-size="10" fill="#8BA3CC" text-anchor="middle">Fluxo de 2 níveis</text>
+    <text x="74" y="132" font-family="Arial, sans-serif" font-size="9" fill="#27AE60" text-anchor="middle">Rascunho → Pendente → Activo</text>
+    <rect x="20" y="148" width="108" height="3" rx="1.5" fill="#27AE60" opacity="0.6"/>
+  </g>
+
+  <!-- Card 4: Documentos -->
+  <g transform="translate(564, 165)" filter="url(#shadow)">
+    <rect width="148" height="155" rx="12" fill="url(#cardGrad)" stroke="#1E3A6E" stroke-width="1"/>
+    <circle cx="74" cy="46" r="28" fill="#0A1628" opacity="0.8"/>
+    <!-- Documents icon -->
+    <g transform="translate(58,26)">
+      <rect x="4" y="0" width="24" height="30" rx="3" fill="none" stroke="#E67E22" stroke-width="2"/>
+      <rect x="0" y="4" width="24" height="30" rx="3" fill="none" stroke="#E67E22" stroke-width="2"/>
+      <line x1="4" y1="12" x2="20" y2="12" stroke="#E67E22" stroke-width="1.5" opacity="0.6"/>
+      <line x1="4" y1="18" x2="20" y2="18" stroke="#E67E22" stroke-width="1.5" opacity="0.6"/>
+      <line x1="4" y1="24" x2="14" y2="24" stroke="#E67E22" stroke-width="1.5" opacity="0.6"/>
+    </g>
+    <text x="74" y="98" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Documentos</text>
+    <text x="74" y="114" font-family="Arial, sans-serif" font-size="10" fill="#8BA3CC" text-anchor="middle">BL · AWB · DI · DUE</text>
+    <text x="74" y="132" font-family="Arial, sans-serif" font-size="9" fill="#E67E22" text-anchor="middle">Desembaraço aduaneiro</text>
+    <rect x="20" y="148" width="108" height="3" rx="1.5" fill="#E67E22" opacity="0.6"/>
+  </g>
+
+  <!-- Card 5: Multi-perfis -->
+  <g transform="translate(732, 165)" filter="url(#shadow)">
+    <rect width="148" height="155" rx="12" fill="url(#cardGrad)" stroke="#1E3A6E" stroke-width="1"/>
+    <circle cx="74" cy="46" r="28" fill="#0A1628" opacity="0.8"/>
+    <!-- Users icon -->
+    <g transform="translate(54,26)">
+      <circle cx="10" cy="10" r="8" fill="none" stroke="#9B59B6" stroke-width="2"/>
+      <circle cx="30" cy="10" r="8" fill="none" stroke="#9B59B6" stroke-width="2"/>
+      <path d="M0,34 Q10,24 20,28 Q30,24 40,34" fill="none" stroke="#9B59B6" stroke-width="2"/>
+    </g>
+    <text x="74" y="98" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Multi-Perfis</text>
+    <text x="74" y="114" font-family="Arial, sans-serif" font-size="10" fill="#8BA3CC" text-anchor="middle">5 níveis de acesso</text>
+    <text x="74" y="132" font-family="Arial, sans-serif" font-size="9" fill="#9B59B6" text-anchor="middle">Admin · Sup · Op · Term · Front</text>
+    <rect x="20" y="148" width="108" height="3" rx="1.5" fill="#9B59B6" opacity="0.6"/>
+  </g>
+
+  <!-- Card 6: Multi-idioma -->
+  <g transform="translate(900, 165)" filter="url(#shadow)">
+    <rect width="108" height="155" rx="12" fill="url(#cardGrad)" stroke="#1E3A6E" stroke-width="1"/>
+    <circle cx="54" cy="46" r="28" fill="#0A1628" opacity="0.8"/>
+    <!-- Globe icon -->
+    <g transform="translate(36,26)">
+      <circle cx="18" cy="18" r="16" fill="none" stroke="#1ABC9C" stroke-width="2"/>
+      <ellipse cx="18" cy="18" rx="8" ry="16" fill="none" stroke="#1ABC9C" stroke-width="1.5"/>
+      <line x1="2" y1="18" x2="34" y2="18" stroke="#1ABC9C" stroke-width="1.5"/>
+      <line x1="5" y1="10" x2="31" y2="10" stroke="#1ABC9C" stroke-width="1" opacity="0.5"/>
+      <line x1="5" y1="26" x2="31" y2="26" stroke="#1ABC9C" stroke-width="1" opacity="0.5"/>
+    </g>
+    <text x="54" y="98" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Idiomas</text>
+    <text x="54" y="116" font-family="Arial, sans-serif" font-size="11" fill="#1ABC9C" text-anchor="middle">PT · FR</text>
+    <text x="54" y="132" font-family="Arial, sans-serif" font-size="9" fill="#8BA3CC" text-anchor="middle">Português · Français</text>
+    <rect x="10" y="148" width="88" height="3" rx="1.5" fill="#1ABC9C" opacity="0.6"/>
+  </g>
+
+  <!-- ─── BOTTOM TAGLINE ─────────────────────────────────── -->
+  <text x="512" y="375" font-family="Arial, sans-serif" font-size="15" fill="#8BA3CC" text-anchor="middle" letter-spacing="1">
+    Plataforma integrada de gestão logística · Marítimo · Aéreo · Rodoviário · Multimodal
+  </text>
+
+  <!-- Stats row -->
+  <g transform="translate(200, 400)">
+    <!-- Stat 1 -->
+    <text x="0" y="0" font-family="Arial, sans-serif" font-size="22" font-weight="900" fill="#F4A800" text-anchor="middle">4</text>
+    <text x="0" y="16" font-family="Arial, sans-serif" font-size="10" fill="#8BA3CC" text-anchor="middle">Tipos de</text>
+    <text x="0" y="28" font-family="Arial, sans-serif" font-size="10" fill="#8BA3CC" text-anchor="middle">Processo</text>
+    <!-- divider -->
+    <line x1="60" y1="-8" x2="60" y2="32" stroke="#1E3A6E" stroke-width="1"/>
+    <!-- Stat 2 -->
+    <text x="120" y="0" font-family="Arial, sans-serif" font-size="22" font-weight="900" fill="#4A90D9" text-anchor="middle">4</text>
+    <text x="120" y="16" font-family="Arial, sans-serif" font-size="10" fill="#8BA3CC" text-anchor="middle">Modos de</text>
+    <text x="120" y="28" font-family="Arial, sans-serif" font-size="10" fill="#8BA3CC" text-anchor="middle">Transporte</text>
+    <line x1="180" y1="-8" x2="180" y2="32" stroke="#1E3A6E" stroke-width="1"/>
+    <!-- Stat 3 -->
+    <text x="240" y="0" font-family="Arial, sans-serif" font-size="22" font-weight="900" fill="#27AE60" text-anchor="middle">5</text>
+    <text x="240" y="16" font-family="Arial, sans-serif" font-size="10" fill="#8BA3CC" text-anchor="middle">Níveis de</text>
+    <text x="240" y="28" font-family="Arial, sans-serif" font-size="10" fill="#8BA3CC" text-anchor="middle">Utilizador</text>
+    <line x1="300" y1="-8" x2="300" y2="32" stroke="#1E3A6E" stroke-width="1"/>
+    <!-- Stat 4 -->
+    <text x="360" y="0" font-family="Arial, sans-serif" font-size="22" font-weight="900" fill="#E67E22" text-anchor="middle">4</text>
+    <text x="360" y="16" font-family="Arial, sans-serif" font-size="10" fill="#8BA3CC" text-anchor="middle">Mercados</text>
+    <text x="360" y="28" font-family="Arial, sans-serif" font-size="10" fill="#8BA3CC" text-anchor="middle">África + EU</text>
+    <line x1="420" y1="-8" x2="420" y2="32" stroke="#1E3A6E" stroke-width="1"/>
+    <!-- Stat 5 -->
+    <text x="480" y="0" font-family="Arial, sans-serif" font-size="22" font-weight="900" fill="#9B59B6" text-anchor="middle">2</text>
+    <text x="480" y="16" font-family="Arial, sans-serif" font-size="10" fill="#8BA3CC" text-anchor="middle">Idiomas</text>
+    <text x="480" y="28" font-family="Arial, sans-serif" font-size="10" fill="#8BA3CC" text-anchor="middle">PT · FR</text>
+  </g>
+
+  <!-- Bottom accent bar -->
+  <rect x="0" y="496" width="1024" height="4" fill="url(#accentGrad)"/>
+
+  <!-- Version badge -->
+  <rect x="930" y="455" width="74" height="24" rx="12" fill="#132040" stroke="#F4A800" stroke-width="1"/>
+  <text x="967" y="471" font-family="Arial, sans-serif" font-size="11" fill="#F4A800" text-anchor="middle" font-weight="700">v1.1.0</text>
+</svg>

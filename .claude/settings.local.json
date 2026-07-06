@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -X POST http://127.0.0.1/dpkt-ops/api/login -H \"Content-Type: application/json\" -d '{\"\"username\"\":\"\"admin\"\",\"\"senha\"\":\"\"admin123\"\"}')",
+      "Bash(powershell -Command \"& ''C:\\\\wamp64\\\\bin\\\\php\\\\php8.3.14\\\\php.exe'' -r \"\"echo password_hash\\(''Admin@DPKT2024'', PASSWORD_BCRYPT, [''cost''=>12]\\);\"\"\")",
+      "Bash(powershell -Command \"& ''C:\\\\wamp64\\\\bin\\\\php\\\\php8.3.14\\\\php.exe'' ''C:\\\\wamp64\\\\www\\\\dpkt-ops\\\\database\\\\reset_passwords.php''\")",
+      "Bash(del \"C:\\\\wamp64\\\\www\\\\dpkt-ops\\\\database\\\\reset_passwords.php\")"
+    ]
+  }
+}
